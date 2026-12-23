@@ -418,11 +418,23 @@
 
     <div class="message-block" aria-live="polite">
       <div class="birthday-emblem" id="birthday-emblem" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path class="candle-flame" d="M12 2.2C10.5 4.4 10.2 5.9 10.8 7.1C11.1 7.7 12.9 7.7 13.2 7.1C13.8 5.9 13.5 4.4 12 2.2Z" fill="#ffe7a8" />
-          <rect x="10.9" y="8.4" width="2.2" height="4.4" rx="1" fill="#ffc6d6" />
-          <path d="M5.5 14.2C5.5 13.1 6.4 12.6 7.5 12.6H16.5C17.6 12.6 18.5 13.1 18.5 14.2V19.6C18.5 20.4 17.9 21 17 21H7C6.1 21 5.5 20.4 5.5 19.6V14.2Z" stroke="#ffe09e" stroke-width="1.35" fill="rgba(220,28,68,0.22)" />
-          <path d="M5.5 15.6C7.1 16.9 8.7 16.9 10.1 15.6C11.3 16.9 12.7 16.9 13.9 15.6C15.3 16.9 16.9 16.9 18.5 15.6" stroke="#ffd8b4" stroke-width="1.25" />
+        <svg width="42" height="36" viewBox="0 0 42 36" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 3 animated flickering candle flames -->
+          <path class="candle-flame" style="transform-origin: 13px 7px; animation-delay: -0.3s;" d="M13 2.5C11.7 4.4 11.4 5.7 12 6.8C12.3 7.3 13.7 7.3 14 6.8C14.6 5.7 14.3 4.4 13 2.5Z" fill="#ffe7a8" />
+          <path class="candle-flame" style="transform-origin: 21px 6px;" d="M21 1.2C19.5 3.3 19.2 4.8 19.8 6.0C20.2 6.6 21.8 6.6 22.2 6.0C22.8 4.8 22.5 3.3 21 1.2Z" fill="#fff2c2" />
+          <path class="candle-flame" style="transform-origin: 29px 7px; animation-delay: -0.9s;" d="M29 2.5C27.7 4.4 27.4 5.7 28 6.8C28.3 7.3 29.7 7.3 30 6.8C30.6 5.7 30.3 4.4 29 2.5Z" fill="#ffe7a8" />
+          <!-- 3 slender birthday candles -->
+          <rect x="11.9" y="8.0" width="2.2" height="5.4" rx="1" fill="#ffc6d6" />
+          <rect x="19.9" y="7.0" width="2.2" height="6.4" rx="1" fill="#ffe09e" />
+          <rect x="27.9" y="8.0" width="2.2" height="5.4" rx="1" fill="#ffc6d6" />
+          <!-- Top frosted cake tier -->
+          <path d="M9.5 14.8C9.5 13.7 10.4 13.2 11.6 13.2H30.4C31.6 13.2 32.5 13.7 32.5 14.8V21.2H9.5V14.8Z" fill="rgba(255, 206, 222, 0.24)" stroke="#ffe09e" stroke-width="1.3" />
+          <path d="M9.5 16.4C11.4 18.0 13.4 18.0 15.2 16.4C17.0 18.0 19.0 18.0 21.0 16.4C23.0 18.0 25.0 18.0 26.8 16.4C28.6 18.0 30.6 18.0 32.5 16.4" stroke="#ffd8b4" stroke-width="1.25" />
+          <!-- Bottom frosted cake tier -->
+          <path d="M5.5 22.4C5.5 21.5 6.3 21.0 7.4 21.0H34.6C35.7 21.0 36.5 21.5 36.5 22.4V29.8C36.5 30.7 35.8 31.3 34.8 31.3H7.2C6.2 31.3 5.5 30.7 5.5 29.8V22.4Z" fill="rgba(220, 28, 68, 0.28)" stroke="#ffe09e" stroke-width="1.35" />
+          <path d="M5.5 24.4C7.8 26.1 10.1 26.1 12.2 24.4C14.4 26.1 16.6 26.1 18.8 24.4C21.0 26.1 23.2 26.1 25.4 24.4C27.6 26.1 29.8 26.1 32.0 24.4C33.6 25.8 35.1 25.8 36.5 24.4" stroke="#ffc6d6" stroke-width="1.25" />
+          <!-- Gold cake platter base -->
+          <path d="M3.5 33.0H38.5" stroke="#ffe09e" stroke-width="1.5" />
         </svg>
       </div>
       <p class="birthday-eyebrow" id="birthday-eyebrow">✦ Wishing You The Happiest Birthday ✦</p>
@@ -975,36 +987,52 @@
           risePhase: Math.random() * Math.PI * 2
         }));
 
-        // Luxury champagne-gold & rose-gold metallic confetti flakes for 3D birthday scene & portrait finale
-        const confColors = ["#ffe4a4", "#ffc2d4", "#f2b872", "#fff2d8", "#e83b62"];
-        cinema.confetti = Array.from({ length: isMobile ? 26 : 42 }, () => ({
+        // Festive champagne-gold, blush-rose & ivory metallic confetti + ribbons across the birthday celebration
+        const confColors = ["#ffe4a4", "#ffc2d4", "#f4b974", "#fff4de", "#eb3664", "#ff9ebb"];
+        cinema.confetti = Array.from({ length: isMobile ? 42 : 68 }, (_, idx) => ({
           x: Math.random() * cinema.w,
           y: Math.random() * cinema.h,
-          w: 3.4 + Math.random() * 4.2,
-          h: 2.0 + Math.random() * 2.6,
-          vy: 0.48 + Math.random() * 0.85,
-          vx: (Math.random() - 0.5) * 0.65,
+          w: (idx % 4 === 0 ? 5.6 : 3.4) + Math.random() * 4.2,
+          h: (idx % 4 === 0 ? 1.8 : 2.1) + Math.random() * 2.5,
+          vy: 0.45 + Math.random() * 0.92,
+          vx: (Math.random() - 0.5) * 0.72,
           rot: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.09,
+          vRot: (Math.random() - 0.5) * 0.10,
           spin: Math.random() * Math.PI * 2,
-          vSpin: 0.05 + Math.random() * 0.08,
-          color: confColors[(Math.random() * confColors.length) | 0],
-          alpha: 0.45 + Math.random() * 0.45
+          vSpin: 0.05 + Math.random() * 0.09,
+          color: confColors[idx % confColors.length],
+          alpha: 0.52 + Math.random() * 0.42
         }));
 
-        // Subtle, glossy translucent luxury balloons floating gently along far outer flanks of Birthday Portrait
+        // Rich celebratory 3D balloons (glossy ovals + metallic hearts & stars) floating along left & right flanks!
         const bSpecs = isMobile
           ? [
-              { xFrac: 0.09, yStart: 0.86, r: 15, hue: "gold", phase: 0.3, speed: 12 },
-              { xFrac: 0.91, yStart: 0.78, r: 16, hue: "rose", phase: 1.7, speed: 11 },
-              { xFrac: 0.13, yStart: 0.36, r: 12, hue: "rose", phase: 3.1, speed: 9  },
-              { xFrac: 0.88, yStart: 0.32, r: 13, hue: "gold", phase: 4.5, speed: 10 }
+              { xFrac: 0.07, yStart: 0.88, r: 15, hue: "gold",  shape: "oval",  phase: 0.2, speed: 12 },
+              { xFrac: 0.14, yStart: 0.78, r: 13, hue: "blush", shape: "heart", phase: 1.1, speed: 14 },
+              { xFrac: 0.08, yStart: 0.42, r: 14, hue: "rose",  shape: "oval",  phase: 2.4, speed: 11 },
+              { xFrac: 0.15, yStart: 0.28, r: 12, hue: "ivory", shape: "star",  phase: 3.6, speed: 10 },
+              { xFrac: 0.06, yStart: 0.64, r: 11, hue: "berry", shape: "oval",  phase: 4.8, speed: 9  },
+              { xFrac: 0.93, yStart: 0.84, r: 15, hue: "rose",  shape: "oval",  phase: 0.9, speed: 13 },
+              { xFrac: 0.86, yStart: 0.74, r: 13, hue: "gold",  shape: "heart", phase: 2.1, speed: 15 },
+              { xFrac: 0.92, yStart: 0.38, r: 14, hue: "blush", shape: "oval",  phase: 3.3, speed: 11 },
+              { xFrac: 0.85, yStart: 0.25, r: 12, hue: "gold",  shape: "star",  phase: 4.4, speed: 10 },
+              { xFrac: 0.94, yStart: 0.60, r: 11, hue: "ivory", shape: "oval",  phase: 5.2, speed: 9  }
             ]
           : [
-              { xFrac: 0.08, yStart: 0.82, r: 22, hue: "gold", phase: 0.2, speed: 15 },
-              { xFrac: 0.17, yStart: 0.28, r: 17, hue: "rose", phase: 1.8, speed: 12 },
-              { xFrac: 0.92, yStart: 0.76, r: 22, hue: "rose", phase: 2.9, speed: 14 },
-              { xFrac: 0.83, yStart: 0.26, r: 18, hue: "gold", phase: 4.2, speed: 12 }
+              { xFrac: 0.05, yStart: 0.86, r: 23, hue: "gold",  shape: "oval",  phase: 0.2, speed: 15 },
+              { xFrac: 0.11, yStart: 0.74, r: 20, hue: "rose",  shape: "heart", phase: 1.0, speed: 17 },
+              { xFrac: 0.18, yStart: 0.54, r: 18, hue: "blush", shape: "oval",  phase: 1.9, speed: 13 },
+              { xFrac: 0.07, yStart: 0.34, r: 19, hue: "ivory", shape: "oval",  phase: 2.7, speed: 14 },
+              { xFrac: 0.15, yStart: 0.22, r: 17, hue: "gold",  shape: "star",  phase: 3.5, speed: 12 },
+              { xFrac: 0.23, yStart: 0.78, r: 16, hue: "berry", shape: "oval",  phase: 4.3, speed: 11 },
+              { xFrac: 0.22, yStart: 0.36, r: 15, hue: "rose",  shape: "oval",  phase: 5.1, speed: 10 },
+              { xFrac: 0.95, yStart: 0.82, r: 23, hue: "rose",  shape: "oval",  phase: 0.6, speed: 15 },
+              { xFrac: 0.89, yStart: 0.70, r: 20, hue: "gold",  shape: "heart", phase: 1.5, speed: 16 },
+              { xFrac: 0.82, yStart: 0.50, r: 18, hue: "ivory", shape: "oval",  phase: 2.3, speed: 13 },
+              { xFrac: 0.93, yStart: 0.32, r: 19, hue: "blush", shape: "oval",  phase: 3.1, speed: 14 },
+              { xFrac: 0.85, yStart: 0.20, r: 17, hue: "gold",  shape: "star",  phase: 3.9, speed: 12 },
+              { xFrac: 0.77, yStart: 0.74, r: 16, hue: "berry", shape: "oval",  phase: 4.7, speed: 11 },
+              { xFrac: 0.78, yStart: 0.34, r: 15, hue: "rose",  shape: "oval",  phase: 5.5, speed: 10 }
             ];
         cinema.balloons = bSpecs.map((b) => ({ ...b, yOff: 0 }));
         cinema.fireworks = [];
@@ -1012,23 +1040,22 @@
 
         const w = cinema.w, h = cinema.h;
         if (isMobile) {
-          // Graceful outer-corner rose framing on narrow phones (zero overlap with Mahima's portrait or text!)
-          const rMob = Math.min(24, Math.max(16, w * 0.052));
+          // Graceful outer framing roses on mobile leaving clean bottom-corner room for the Birthday Cake & Gifts!
+          const rMob = Math.min(22, Math.max(15, w * 0.048));
           cinema.cornerRoses = [
-            { x: w * 0.10, y: h * 0.14, r: rMob * 0.92, roll:  0.32, yawOff: 0.4, delay: 0.15 },
-            { x: w * 0.90, y: h * 0.14, r: rMob * 0.92, roll: -0.32, yawOff: 1.9, delay: 0.25 },
-            { x: w * 0.09, y: h * 0.60, r: rMob * 1.02, roll:  0.22, yawOff: 2.8, delay: 0.42 },
-            { x: w * 0.91, y: h * 0.60, r: rMob * 1.02, roll: -0.22, yawOff: 4.1, delay: 0.52 }
+            { x: w * 0.10, y: h * 0.17, r: rMob * 0.90, roll:  0.30, yawOff: 0.4, delay: 0.15 },
+            { x: w * 0.90, y: h * 0.17, r: rMob * 0.90, roll: -0.30, yawOff: 1.9, delay: 0.25 },
+            { x: w * 0.09, y: h * 0.55, r: rMob * 0.96, roll:  0.22, yawOff: 2.8, delay: 0.42 },
+            { x: w * 0.91, y: h * 0.55, r: rMob * 0.96, roll: -0.22, yawOff: 4.1, delay: 0.52 }
           ];
         } else {
-          const rBase = Math.min(38, Math.max(22, w * 0.031));
+          // Balanced rose placement on desktop leaving generous open pedestals at lower-left (Cake) & lower-right (Gifts + Cupcake)!
+          const rBase = Math.min(34, Math.max(22, w * 0.028));
           cinema.cornerRoses = [
-            { x: w * 0.13, y: h * 0.68, r: rBase * 1.06, roll:  0.24, yawOff: 0.4, delay: 0.12 },
-            { x: w * 0.08, y: h * 0.44, r: rBase * 0.82, roll:  0.36, yawOff: 1.5, delay: 0.48 },
-            { x: w * 0.19, y: h * 0.80, r: rBase * 0.72, roll:  0.16, yawOff: 2.1, delay: 0.72 },
-            { x: w * 0.87, y: h * 0.67, r: rBase * 1.06, roll: -0.24, yawOff: 2.6, delay: 0.22 },
-            { x: w * 0.92, y: h * 0.42, r: rBase * 0.82, roll: -0.36, yawOff: 3.7, delay: 0.58 },
-            { x: w * 0.81, y: h * 0.80, r: rBase * 0.72, roll: -0.16, yawOff: 4.4, delay: 0.82 }
+            { x: w * 0.09, y: h * 0.46, r: rBase * 0.94, roll:  0.30, yawOff: 0.4, delay: 0.15 },
+            { x: w * 0.21, y: h * 0.61, r: rBase * 0.78, roll:  0.18, yawOff: 1.8, delay: 0.42 },
+            { x: w * 0.91, y: h * 0.46, r: rBase * 0.94, roll: -0.30, yawOff: 2.6, delay: 0.24 },
+            { x: w * 0.79, y: h * 0.61, r: rBase * 0.78, roll: -0.18, yawOff: 3.9, delay: 0.52 }
           ];
         }
       }
@@ -1861,6 +1888,23 @@
           });
         }
 
+        // Cohesive Birthday Celebration Accents across Scene 1 (Rose Making) & Scene 2 (Embrace)!
+        const roseBirthdayA = clamp01(1 - clamp01((filmSec - 6.8) / 1.4)) * easeOutCubic(clamp01(filmSec / 2.2));
+        const hugBirthdayA = easeOutCubic(clamp01((filmSec - 20.4) / 2.4));
+        const filmBirthdayA = Math.max(roseBirthdayA * 0.58, hugBirthdayA * 0.86);
+        if (filmBirthdayA > 0.02) {
+          drawBirthdayBuntingAndLights(ctx, w, h, t, filmBirthdayA * worldAlpha, hugBirthdayA > 0.2 || roseBirthdayA > 0.35);
+          drawLuxuryBalloons(ctx, w, h, t, energy, dtFactor, isStatic, filmBirthdayA * 0.78 * worldAlpha);
+          drawTumblingConfetti(ctx, w, h, t, energy, dtFactor, isStatic, filmBirthdayA * 0.55 * worldAlpha);
+        }
+        if (hugBirthdayA > 0.35 && !isStatic && !state.reducedMotion && Math.random() < 0.015) {
+          const fx = Math.random() < 0.5 ? w * (0.14 + Math.random() * 0.16) : w * (0.70 + Math.random() * 0.16);
+          spawnLuxuryFirework(fx, h * (0.14 + Math.random() * 0.18), isMobile ? 0.55 : 0.78);
+        }
+        if (filmSec < TITLE_3D_START - 0.35) {
+          updateAndDrawFireworks(ctx, dtFactor, isStatic);
+        }
+
         ctx.restore();
 
         // Cross-dissolve the new 3D Happy Birthday Mahima scene smoothly on top as the embrace fades out!
@@ -2083,7 +2127,7 @@
         ctx.save();
         ctx.globalAlpha = sceneAlpha;
 
-        const cx = w * 0.5, cy = h * 0.49;
+        const cx = w * 0.5, cy = isMobile ? h * 0.40 : h * 0.41;
         const spotR = Math.max(w, h) * 0.58;
         const spot = ctx.createRadialGradient(cx, cy, 12, cx, cy, spotR);
         spot.addColorStop(0, "rgba(255, 198, 152, 0.24)");
@@ -2101,8 +2145,11 @@
           ctx.arc(st.x, st.y * 1.35, st.r, 0, Math.PI * 2);
           ctx.fill();
         }
+        // Festive bunting banner, fairy lights, floating 3D balloons, fireworks & confetti framing the 3D title!
+        drawBirthdayBuntingAndLights(ctx, w, h, t, sceneAlpha, true);
+        drawLuxuryBalloons(ctx, w, h, t, energy, dtFactor, isStatic, sceneAlpha * 0.92);
         updateAndDrawFireworks(ctx, dtFactor, isStatic);
-        drawTumblingConfetti(ctx, w, h, t, energy, dtFactor, isStatic, sceneAlpha * 0.85);
+        drawTumblingConfetti(ctx, w, h, t, energy, dtFactor, isStatic, sceneAlpha * 0.92);
 
         const flyScale = lerp(0.38, 1.0, easeOutCubic(clamp01(localSec / 1.55))) * lerp(1.0, 1.18, exitP);
         const yaw3D = lerp(-0.55, 0, easeOutCubic(clamp01(localSec / 1.65))) + (isStatic ? 0.14 : Math.sin(localSec * 1.15 * energy) * 0.24);
@@ -2209,6 +2256,17 @@
           }
         }
 
+        // Centerpiece Glowing 2-Tier Birthday Cake with 5 Flickering Candles + Wrapped Gift Boxes beneath "MAHIMA"!
+        const cakePop = easeOutCubic(clamp01((localSec - 0.85) / 1.15));
+        if (cakePop > 0.02) {
+          const cakeY = isMobile ? h * 0.82 : h * 0.84;
+          const cakeS = (isMobile ? Math.min(w / 410, 0.95) : Math.min(w / 960, 1.15)) * lerp(0.78, 1.0, cakePop);
+          const giftSpread = isMobile ? 84 * cakeS : 112 * cakeS;
+          drawBirthdayGiftBox(ctx, cx - giftSpread, cakeY - 2 * cakeS, 42 * cakeS, 34 * cakeS, "rose", "gold", cakePop * sceneAlpha);
+          drawBirthdayGiftBox(ctx, cx + giftSpread, cakeY - 2 * cakeS, 40 * cakeS, 32 * cakeS, "gold", "rose", cakePop * sceneAlpha);
+          drawBirthdayCake(ctx, cx, cakeY + (1 - cakePop) * 18, cakeS, t, cakePop * sceneAlpha, 5);
+        }
+
         const subA = easeOutCubic(clamp01((localSec - 1.55) / 0.9)) * sceneAlpha;
         if (subA > 0.02) {
           ctx.save();
@@ -2217,48 +2275,445 @@
           ctx.fillStyle = "#ffcaa6";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText("♥   Make a wish under the stars   ♥", cx, cy + mahimaSize * 1.18 + floatY * 0.6);
+          ctx.fillText("♥   Make a wish under the stars   ♥", cx, isMobile ? h * 0.90 : h * 0.92);
           ctx.restore();
         }
 
         ctx.restore();
       }
 
-      /** Draws delicate twinkling champagne fairy-light garland arches along the upper corners of the Birthday Finale */
-      function drawBirthdayFairyGarland(ctx, w, h, t, alpha) {
+      /** Draws an animated warm flickering candle flame with soft golden halo */
+      function drawCandleFlame(ctx, x, y, s, t, seed) {
+        const flick = Math.sin(t * 11.5 + seed * 3.1) * 0.14 + Math.cos(t * 17.3 + seed * 1.7) * 0.08;
+        const sway = Math.sin(t * 7.2 + seed * 2.4) * 1.4 * s;
+        const fh = Math.max(3, (11.5 + flick * 5.0) * s);
+        const fw = Math.max(1.8, (4.0 - flick * 0.6) * s);
+
+        const haloR = Math.max(4, 18 * s * (1 + flick * 0.35));
+        const halo = ctx.createRadialGradient(x, y - fh * 0.45, 0, x, y - fh * 0.45, haloR);
+        halo.addColorStop(0, "rgba(255, 236, 168, 0.56)");
+        halo.addColorStop(0.45, "rgba(255, 174, 88, 0.22)");
+        halo.addColorStop(1, "rgba(255, 140, 72, 0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(x, y - fh * 0.45, haloR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Outer amber-gold flame teardrop
+        const fg = ctx.createLinearGradient(x, y, x + sway, y - fh);
+        fg.addColorStop(0, "#ff8b3d");
+        fg.addColorStop(0.45, "#ffd468");
+        fg.addColorStop(1, "#fff8dc");
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.bezierCurveTo(x - fw, y - fh * 0.32, x - fw * 0.65, y - fh * 0.78, x + sway, y - fh);
+        ctx.bezierCurveTo(x + fw * 0.65, y - fh * 0.78, x + fw, y - fh * 0.32, x, y);
+        ctx.closePath();
+        ctx.fill();
+
+        // White-hot inner core
+        ctx.fillStyle = "#fffef4";
+        ctx.beginPath();
+        ctx.ellipse(x + sway * 0.25, y - fh * 0.36, fw * 0.36, fh * 0.26, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      /** Draws a richly shaded 3D 2-Tier Birthday Cake on a gold pedestal stand with dripping frosting & flickering candles */
+      function drawBirthdayCake(ctx, x, y, s, t, alpha, candleCount = 3) {
+        if (alpha <= 0.01 || s <= 0.05) return;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = alpha;
+
+        // Warm ambient golden candlelight aura enveloping the cake
+        const auraR = Math.max(10, 96 * s);
+        const aura = ctx.createRadialGradient(0, -48 * s, 6 * s, 0, -48 * s, auraR);
+        aura.addColorStop(0, "rgba(255, 224, 152, 0.26)");
+        aura.addColorStop(0.5, "rgba(220, 48, 92, 0.14)");
+        aura.addColorStop(1, "rgba(220, 48, 92, 0)");
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(0, -48 * s, auraR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 1. Metallic Gold Cake Pedestal Stand
+        const standG = ctx.createLinearGradient(-56 * s, 0, 56 * s, 0);
+        standG.addColorStop(0, "#8f5f2e");
+        standG.addColorStop(0.35, "#f5d08a");
+        standG.addColorStop(0.65, "#fff1c6");
+        standG.addColorStop(1, "#7d4f24");
+        // Pedestal stem + base foot
+        ctx.fillStyle = standG;
+        ctx.beginPath();
+        ctx.moveTo(-12 * s, -8 * s);
+        ctx.quadraticCurveTo(-8 * s, -2 * s, -28 * s, 3 * s);
+        ctx.lineTo(28 * s, 3 * s);
+        ctx.quadraticCurveTo(8 * s, -2 * s, 12 * s, -8 * s);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(0, 3 * s, 28 * s, 4.2 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Platter rim
+        ctx.beginPath();
+        ctx.ellipse(0, -10 * s, 54 * s, 8.5 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255, 248, 226, 0.45)";
+        ctx.beginPath();
+        ctx.ellipse(0, -11 * s, 49 * s, 6.2 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Helper for a 3D shaded frosted cake tier with glossy drip icing & pearl trim
+        function drawTier(baseY, tw, th, bodyStops, topColor, dripColor, pearlColor) {
+          const rx = tw * 0.5;
+          const ry = tw * 0.125;
+          const topY = baseY - th;
+
+          // Cylinder body with soft 3D wrap lighting
+          const bg = ctx.createLinearGradient(-rx, 0, rx, 0);
+          bg.addColorStop(0.0, bodyStops[0]);
+          bg.addColorStop(0.28, bodyStops[1]);
+          bg.addColorStop(0.62, bodyStops[2]);
+          bg.addColorStop(1.0, bodyStops[3]);
+          ctx.fillStyle = bg;
+          ctx.beginPath();
+          ctx.moveTo(-rx, topY);
+          ctx.lineTo(-rx, baseY);
+          ctx.ellipse(0, baseY, rx, ry, 0, Math.PI, 0, true);
+          ctx.lineTo(rx, topY);
+          ctx.closePath();
+          ctx.fill();
+
+          // Glossy scalloped drip icing along upper rim
+          ctx.fillStyle = dripColor;
+          ctx.beginPath();
+          ctx.ellipse(0, topY, rx, ry, 0, Math.PI, 0, false);
+          const drips = 7;
+          for (let i = 0; i <= drips; i++) {
+            const frac = i / drips;
+            const dx = lerp(rx, -rx, frac);
+            const drop = (i % 2 === 0 ? 11.5 : 6.8) * s * (0.8 + 0.25 * Math.sin(i * 2.1));
+            const nextFrac = Math.min(1, (i + 0.5) / drips);
+            const midX = lerp(rx, -rx, nextFrac);
+            if (i < drips) {
+              ctx.quadraticCurveTo(dx, topY + ry + drop, midX, topY + ry + 3.2 * s);
+            }
+          }
+          ctx.lineTo(-rx, topY);
+          ctx.closePath();
+          ctx.fill();
+
+          // Cream frosting top surface
+          ctx.fillStyle = topColor;
+          ctx.beginPath();
+          ctx.ellipse(0, topY, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Delicate pearl beads along the base border
+          ctx.fillStyle = pearlColor;
+          const pearls = Math.max(7, Math.round(tw / (8.5 * s)));
+          for (let i = 0; i <= pearls; i++) {
+            const ang = lerp(Math.PI * 0.94, Math.PI * 0.06, i / pearls);
+            const px = Math.cos(ang) * (rx * 0.98);
+            const py = baseY + Math.sin(ang) * (ry * 0.96);
+            ctx.beginPath();
+            ctx.arc(px, py, 2.3 * s, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 2. Bottom Tier (Rose-blush velvet sponge with ruby-berry chocolate drip & champagne pearls)
+        drawTier(
+          -12 * s, 84 * s, 32 * s,
+          ["#9c2246", "#e86488", "#ffb6cc", "#7d1838"],
+          "#ffd8e4",
+          "#b8103c",
+          "#ffe6aa"
+        );
+
+        // 3. Top Tier (Ivory-champagne buttercream with warm rose-gold drip & blush pearls)
+        drawTier(
+          -44 * s, 56 * s, 25 * s,
+          ["#c48e66", "#ffe3c2", "#fff6e8", "#a8704c"],
+          "#fff8ee",
+          "#eb5c84",
+          "#ffd4e2"
+        );
+
+        // Tiny frosting rosettes around top tier edge
+        for (let i = -2; i <= 2; i++) {
+          const rx = i * 9.5 * s;
+          const ry = -69 * s + Math.abs(i) * 1.1 * s;
+          ctx.fillStyle = i % 2 === 0 ? "#ff6b94" : "#ffe09e";
+          ctx.beginPath();
+          ctx.arc(rx, ry, 2.6 * s, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 4. Striped Birthday Candles + Animated Flickering Flames
+        const cTopY = -70 * s;
+        const span = (candleCount - 1) * 9.6 * s;
+        for (let i = 0; i < candleCount; i++) {
+          const cxC = -span * 0.5 + i * 9.6 * s;
+          const archY = Math.abs(i - (candleCount - 1) * 0.5) * 2.2 * s;
+          const cH = (20 - archY * 0.7) * s;
+          const cW = 3.6 * s;
+          const baseY = cTopY + archY * 0.6;
+          const topY = baseY - cH;
+
+          // Candle body
+          const cg = ctx.createLinearGradient(cxC - cW * 0.5, 0, cxC + cW * 0.5, 0);
+          if (i % 2 === 0) {
+            cg.addColorStop(0, "#d4984a");
+            cg.addColorStop(0.45, "#fff0c4");
+            cg.addColorStop(1, "#a86c2e");
+          } else {
+            cg.addColorStop(0, "#c83864");
+            cg.addColorStop(0.45, "#ffd0de");
+            cg.addColorStop(1, "#8f1d42");
+          }
+          ctx.fillStyle = cg;
+          ctx.fillRect(cxC - cW * 0.5, topY, cW, cH);
+
+          // Diagonal candy stripe accent
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+          ctx.lineWidth = 0.85 * s;
+          for (let sy = topY + 4 * s; sy < baseY - 2 * s; sy += 5.2 * s) {
+            ctx.beginPath();
+            ctx.moveTo(cxC - cW * 0.5, sy);
+            ctx.lineTo(cxC + cW * 0.5, sy - 2.2 * s);
+            ctx.stroke();
+          }
+
+          // Wick
+          ctx.strokeStyle = "#3a1c18";
+          ctx.lineWidth = 0.9 * s;
+          ctx.beginPath();
+          ctx.moveTo(cxC, topY);
+          ctx.lineTo(cxC, topY - 2.5 * s);
+          ctx.stroke();
+
+          // Live flickering candlelight flame
+          drawCandleFlame(ctx, cxC, topY - 2.2 * s, s * 0.92, t, i + 1);
+        }
+
+        ctx.restore();
+      }
+
+      /** Draws a single luxury wrapped birthday gift box with overhanging lid, satin ribbon & sculpted bow */
+      function drawBirthdayGiftBox(ctx, x, y, bw, bh, boxHue, ribHue, alpha) {
+        if (alpha <= 0.01) return;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = alpha;
+
+        const pal = boxHue === "rose"
+          ? ["#6e0c2a", "#bd1c48", "#e84a76", "#580820"]
+          : boxHue === "blush"
+          ? ["#9c4264", "#e886a8", "#ffc2d8", "#7e304e"]
+          : ["#8c5c28", "#dba458", "#ffe4a8", "#6e461d"];
+        const rib = ribHue === "gold"
+          ? ["#b87d32", "#ffe7a8", "#f2bc68"]
+          : ["#9e143c", "#ff9ebb", "#d82658"];
+
+        // Soft floor shadow
+        ctx.fillStyle = "rgba(10, 2, 10, 0.42)";
+        ctx.beginPath();
+        ctx.ellipse(0, 2, bw * 0.56, bh * 0.14, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Main box body
+        const bg = ctx.createLinearGradient(-bw * 0.5, 0, bw * 0.5, 0);
+        bg.addColorStop(0, pal[0]);
+        bg.addColorStop(0.35, pal[1]);
+        bg.addColorStop(0.72, pal[2]);
+        bg.addColorStop(1, pal[3]);
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.roundRect(-bw * 0.5, -bh, bw, bh, 3);
+        ctx.fill();
+
+        // Vertical satin ribbon
+        const rw = bw * 0.18;
+        const rg = ctx.createLinearGradient(-rw * 0.5, 0, rw * 0.5, 0);
+        rg.addColorStop(0, rib[0]);
+        rg.addColorStop(0.5, rib[1]);
+        rg.addColorStop(1, rib[2]);
+        ctx.fillStyle = rg;
+        ctx.fillRect(-rw * 0.5, -bh, rw, bh);
+
+        // Overhanging lid
+        const lidW = bw * 1.08;
+        const lidH = bh * 0.24;
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.roundRect(-lidW * 0.5, -bh - lidH * 0.22, lidW, lidH, 3);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255, 250, 240, 0.16)";
+        ctx.fillRect(-lidW * 0.48, -bh - lidH * 0.18, lidW * 0.96, lidH * 0.25);
+
+        // Lid ribbon band
+        ctx.fillStyle = rg;
+        ctx.fillRect(-rw * 0.54, -bh - lidH * 0.22, rw * 1.08, lidH);
+
+        // Sculpted 2-loop satin bow on top
+        const bowY = -bh - lidH * 0.24;
+        ctx.strokeStyle = rib[1];
+        ctx.fillStyle = rib[2];
+        ctx.lineWidth = Math.max(1.2, bw * 0.04);
+        [-1, 1].forEach((side) => {
+          ctx.beginPath();
+          ctx.moveTo(0, bowY);
+          ctx.bezierCurveTo(side * bw * 0.14, bowY - bh * 0.36, side * bw * 0.38, bowY - bh * 0.22, side * bw * 0.26, bowY - bh * 0.04);
+          ctx.quadraticCurveTo(side * bw * 0.12, bowY + bh * 0.02, 0, bowY);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        });
+        ctx.fillStyle = rib[1];
+        ctx.beginPath();
+        ctx.arc(0, bowY - 1, Math.max(2.2, rw * 0.38), 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      /** Draws stacked luxury wrapped Birthday Gift Boxes + a Frosted Birthday Cupcake with a Lit Candle */
+      function drawBirthdayGiftsAndCupcake(ctx, x, y, s, t, alpha) {
+        if (alpha <= 0.01 || s <= 0.05) return;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = alpha;
+
+        // Warm celebratory glow behind gifts & cupcake
+        const gR = Math.max(10, 78 * s);
+        const glow = ctx.createRadialGradient(0, -28 * s, 4 * s, 0, -28 * s, gR);
+        glow.addColorStop(0, "rgba(255, 212, 162, 0.22)");
+        glow.addColorStop(0.55, "rgba(218, 36, 82, 0.12)");
+        glow.addColorStop(1, "rgba(218, 36, 82, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(0, -28 * s, gR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Back larger velvet-crimson gift box
+        drawBirthdayGiftBox(ctx, -16 * s, 0, 48 * s, 40 * s, "rose", "gold", 1);
+        // Front medium champagne-gold gift box
+        drawBirthdayGiftBox(ctx, 18 * s, 4 * s, 36 * s, 28 * s, "gold", "rose", 1);
+
+        // Cute Frosted Birthday Cupcake with Lit Flickering Candle perched on the side!
+        const cxC = -44 * s;
+        const cyC = 3 * s;
+        // Fluted gold wrapper
+        const wrapG = ctx.createLinearGradient(cxC - 11 * s, 0, cxC + 11 * s, 0);
+        wrapG.addColorStop(0, "#9c6830");
+        wrapG.addColorStop(0.5, "#ffe4a4");
+        wrapG.addColorStop(1, "#7d4f24");
+        ctx.fillStyle = wrapG;
+        ctx.beginPath();
+        ctx.moveTo(cxC - 8.5 * s, cyC);
+        ctx.lineTo(cxC - 11.5 * s, cyC - 14 * s);
+        ctx.lineTo(cxC + 11.5 * s, cyC - 14 * s);
+        ctx.lineTo(cxC + 8.5 * s, cyC);
+        ctx.closePath();
+        ctx.fill();
+        // Swirled blush-cream frosting puff
+        const frostG = ctx.createRadialGradient(cxC - 3 * s, cyC - 21 * s, 1 * s, cxC, cyC - 18 * s, 14 * s);
+        frostG.addColorStop(0, "#fff8f2");
+        frostG.addColorStop(0.55, "#ffc2d8");
+        frostG.addColorStop(1, "#d8507c");
+        ctx.fillStyle = frostG;
+        ctx.beginPath();
+        ctx.arc(cxC - 6 * s, cyC - 15 * s, 6.2 * s, 0, Math.PI * 2);
+        ctx.arc(cxC + 6 * s, cyC - 15 * s, 6.2 * s, 0, Math.PI * 2);
+        ctx.arc(cxC, cyC - 19 * s, 7.6 * s, 0, Math.PI * 2);
+        ctx.arc(cxC, cyC - 24 * s, 4.6 * s, 0, Math.PI * 2);
+        ctx.fill();
+        // Cupcake candle + live flame
+        ctx.fillStyle = "#ffe5a8";
+        ctx.fillRect(cxC - 1.5 * s, cyC - 36 * s, 3.0 * s, 11 * s);
+        drawCandleFlame(ctx, cxC, cyC - 37 * s, s * 0.78, t, 7);
+
+        ctx.restore();
+      }
+
+      /** Draws festive satin birthday bunting pennants + twinkling champagne fairy-light garland arches */
+      function drawBirthdayBuntingAndLights(ctx, w, h, t, alpha, showPennants = true) {
         if (alpha <= 0.01) return;
         const isMobile = w < 600;
         const swags = isMobile
           ? [
-              { x0: -10, y0: h * 0.03, cx: w * 0.16, cy: h * 0.11, x1: w * 0.38, y1: -6, bulbs: 7 },
-              { x0: w * 0.62, y0: -6, cx: w * 0.84, cy: h * 0.11, x1: w + 10, y1: h * 0.03, bulbs: 7 }
+              { x0: -10, y0: h * 0.025, cx: w * 0.20, cy: h * 0.125, x1: w * 0.45, y1: -8, bulbs: 8 },
+              { x0: w * 0.55, y0: -8, cx: w * 0.80, cy: h * 0.125, x1: w + 10, y1: h * 0.025, bulbs: 8 }
             ]
           : [
-              { x0: -10, y0: h * 0.06, cx: w * 0.14, cy: h * 0.16, x1: w * 0.32, y1: -6, bulbs: 9 },
-              { x0: w * 0.68, y0: -6, cx: w * 0.86, cy: h * 0.16, x1: w + 10, y1: h * 0.06, bulbs: 9 }
+              { x0: -10, y0: h * 0.045, cx: w * 0.17, cy: h * 0.175, x1: w * 0.38, y1: -8, bulbs: 10 },
+              { x0: w * 0.62, y0: -8, cx: w * 0.83, cy: h * 0.175, x1: w + 10, y1: h * 0.045, bulbs: 10 }
             ];
+        const flagPalette = [
+          ["rgba(232, 184, 108, 0.82)", "rgba(255, 236, 188, 0.78)"],
+          ["rgba(218, 46, 94, 0.82)",   "rgba(255, 198, 214, 0.72)"],
+          ["rgba(255, 198, 216, 0.80)", "rgba(255, 240, 224, 0.76)"],
+          ["rgba(148, 24, 66, 0.82)",   "rgba(255, 218, 152, 0.72)"]
+        ];
 
         ctx.save();
         ctx.globalAlpha = alpha;
         swags.forEach((s, si) => {
-          ctx.strokeStyle = "rgba(255, 224, 172, 0.28)";
-          ctx.lineWidth = 1.0;
+          const pt = (u) => {
+            const inv = 1 - u;
+            return [
+              inv * inv * s.x0 + 2 * inv * u * s.cx + u * u * s.x1,
+              inv * inv * s.y0 + 2 * inv * u * s.cy + u * u * s.y1
+            ];
+          };
+
+          // 1. Satin Birthday Pennant Bunting Flags hung gracefully beneath the cord
+          if (showPennants) {
+            const flagCount = isMobile ? 6 : 8;
+            const flagDrop = isMobile ? 16 : 22;
+            for (let f = 0; f < flagCount; f++) {
+              const u0 = (f + 0.25) / (flagCount + 0.5);
+              const u1 = (f + 1.10) / (flagCount + 0.5);
+              const [xA, yA] = pt(u0);
+              const [xB, yB] = pt(u1);
+              const mx = (xA + xB) * 0.5;
+              const my = (yA + yB) * 0.5;
+              const sway = Math.sin(t * 1.8 + f * 0.9 + si * 2.0) * 2.2;
+              const [fillC, trimC] = flagPalette[(f + si) % flagPalette.length];
+
+              ctx.fillStyle = fillC;
+              ctx.beginPath();
+              ctx.moveTo(xA, yA);
+              ctx.lineTo(xB, yB);
+              ctx.lineTo(mx + sway, my + flagDrop);
+              ctx.closePath();
+              ctx.fill();
+
+              ctx.strokeStyle = trimC;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+
+          // 2. Delicate gold garland wire
+          ctx.strokeStyle = "rgba(255, 226, 174, 0.42)";
+          ctx.lineWidth = 1.1;
           ctx.beginPath();
           ctx.moveTo(s.x0, s.y0);
           ctx.quadraticCurveTo(s.cx, s.cy, s.x1, s.y1);
           ctx.stroke();
 
+          // 3. Twinkling warm champagne & rose fairy-light bulbs
           for (let i = 1; i < s.bulbs; i++) {
-            const u = i / s.bulbs;
-            const inv = 1 - u;
-            const bx = inv * inv * s.x0 + 2 * inv * u * s.cx + u * u * s.x1;
-            const by = inv * inv * s.y0 + 2 * inv * u * s.cy + u * u * s.y1;
+            const [bx, by] = pt(i / s.bulbs);
             const tw = 0.58 + 0.42 * Math.sin(t * 2.4 + i * 1.15 + si * 2.3);
-            const bulbR = Math.max(2, 13 * tw);
+            const bulbR = Math.max(2, 14 * tw);
             const warm = i % 2 === 0;
             const gr = ctx.createRadialGradient(bx, by, 0, bx, by, bulbR);
-            gr.addColorStop(0, warm ? `rgba(255, 246, 206, ${(0.9 * tw).toFixed(3)})` : `rgba(255, 204, 220, ${(0.82 * tw).toFixed(3)})`);
-            gr.addColorStop(0.4, warm ? `rgba(255, 210, 132, ${(0.32 * tw).toFixed(3)})` : `rgba(235, 112, 152, ${(0.26 * tw).toFixed(3)})`);
+            gr.addColorStop(0, warm ? `rgba(255, 246, 206, ${(0.92 * tw).toFixed(3)})` : `rgba(255, 204, 220, ${(0.84 * tw).toFixed(3)})`);
+            gr.addColorStop(0.4, warm ? `rgba(255, 210, 132, ${(0.34 * tw).toFixed(3)})` : `rgba(235, 112, 152, ${(0.28 * tw).toFixed(3)})`);
             gr.addColorStop(1, "rgba(255, 210, 132, 0)");
             ctx.fillStyle = gr;
             ctx.beginPath();
@@ -2267,68 +2722,104 @@
 
             ctx.fillStyle = "#fff9ec";
             ctx.beginPath();
-            ctx.arc(bx, by, 1.8, 0, Math.PI * 2);
+            ctx.arc(bx, by, 1.9, 0, Math.PI * 2);
             ctx.fill();
           }
         });
         ctx.restore();
       }
 
-      /** Draws understated, glossy translucent champagne-gold & velvet-rose luxury balloons along outer flanks */
+      /** Draws lush glossy 3D birthday balloons (oval, metallic heart, and star foil) with curling golden ribbons */
       function drawLuxuryBalloons(ctx, w, h, t, energy, dtFactor, isStatic, alpha) {
         if (alpha <= 0.01) return;
+        const hueMap = {
+          gold:  ["rgba(255, 250, 228, 0.96)", "rgba(246, 200, 122, 0.88)", "rgba(176, 112, 54, 0.72)", "rgba(102, 52, 34, 0.42)", "rgba(226, 174, 96, 0.85)"],
+          rose:  ["rgba(255, 224, 236, 0.96)", "rgba(230, 44, 92, 0.88)",  "rgba(138, 14, 48, 0.74)", "rgba(74, 8, 30, 0.44)",  "rgba(204, 32, 74, 0.85)"],
+          blush: ["rgba(255, 244, 248, 0.96)", "rgba(255, 164, 198, 0.88)","rgba(196, 86, 132, 0.72)","rgba(118, 42, 78, 0.42)", "rgba(236, 134, 172, 0.85)"],
+          ivory: ["rgba(255, 254, 250, 0.96)", "rgba(246, 232, 216, 0.86)","rgba(186, 156, 142, 0.68)","rgba(116, 86, 84, 0.38)", "rgba(228, 206, 188, 0.82)"],
+          berry: ["rgba(255, 218, 240, 0.95)", "rgba(192, 52, 124, 0.86)", "rgba(112, 18, 72, 0.74)", "rgba(58, 8, 42, 0.44)",  "rgba(172, 38, 106, 0.85)"]
+        };
+
         ctx.save();
         for (let i = 0; i < cinema.balloons.length; i++) {
           const bl = cinema.balloons[i];
           if (!isStatic) bl.yOff += bl.speed * 0.014 * energy * dtFactor;
-          const span = h + 160;
+          const span = h + 180;
           const rawY = bl.yStart * h - bl.yOff;
-          const by = ((rawY + 80) % span + span) % span - 80;
+          const by = ((rawY + 90) % span + span) % span - 90;
           const bx = bl.xFrac * w + Math.sin(t * 0.85 * energy + bl.phase) * 9;
           const rx = bl.r;
           const ry = bl.r * 1.18;
+          const pal = hueMap[bl.hue] || hueMap.gold;
 
           ctx.save();
-          ctx.globalAlpha = alpha * 0.34;
-          ctx.strokeStyle = "#ffe0a4";
-          ctx.lineWidth = 0.9;
+          // Curling golden balloon ribbon string
+          ctx.globalAlpha = alpha * 0.46;
+          ctx.strokeStyle = "#ffe2aa";
+          ctx.lineWidth = 0.95;
+          const stringStartY = bl.shape === "star" ? by + rx * 0.95 : by + ry;
           ctx.beginPath();
-          ctx.moveTo(bx, by + ry);
+          ctx.moveTo(bx, stringStartY);
           ctx.bezierCurveTo(
-            bx + Math.sin(t * 1.2 + bl.phase) * 8, by + ry + 22,
-            bx - Math.cos(t * 1.1 + bl.phase) * 8, by + ry + 44,
-            bx + Math.sin(t * 0.9 + bl.phase) * 6, by + ry + 66
+            bx + Math.sin(t * 1.3 + bl.phase) * 9, stringStartY + 22,
+            bx - Math.cos(t * 1.1 + bl.phase) * 9, stringStartY + 44,
+            bx + Math.sin(t * 0.9 + bl.phase) * 7, stringStartY + 68
           );
           ctx.stroke();
 
-          ctx.globalAlpha = alpha * 0.56;
-          const grad = ctx.createRadialGradient(bx - rx * 0.32, by - ry * 0.32, rx * 0.08, bx, by, ry * 1.12);
-          if (bl.hue === "gold") {
-            grad.addColorStop(0, "rgba(255, 248, 224, 0.92)");
-            grad.addColorStop(0.35, "rgba(242, 194, 122, 0.72)");
-            grad.addColorStop(0.8, "rgba(164, 102, 54, 0.42)");
-            grad.addColorStop(1, "rgba(92, 46, 36, 0.16)");
-          } else {
-            grad.addColorStop(0, "rgba(255, 220, 232, 0.92)");
-            grad.addColorStop(0.35, "rgba(218, 42, 84, 0.72)");
-            grad.addColorStop(0.8, "rgba(122, 12, 42, 0.44)");
-            grad.addColorStop(1, "rgba(62, 6, 26, 0.18)");
-          }
+          ctx.globalAlpha = alpha * 0.78;
+          const grad = ctx.createRadialGradient(bx - rx * 0.30, by - ry * 0.30, Math.max(1, rx * 0.08), bx, by, Math.max(4, ry * 1.15));
+          grad.addColorStop(0.00, pal[0]);
+          grad.addColorStop(0.35, pal[1]);
+          grad.addColorStop(0.78, pal[2]);
+          grad.addColorStop(1.00, pal[3]);
           ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.ellipse(bx, by, rx, ry, 0, 0, Math.PI * 2);
-          ctx.fill();
 
-          ctx.fillStyle = "rgba(255, 252, 244, 0.42)";
-          ctx.beginPath();
-          ctx.ellipse(bx - rx * 0.34, by - ry * 0.32, rx * 0.18, ry * 0.30, -0.35, 0, Math.PI * 2);
-          ctx.fill();
+          if (bl.shape === "heart") {
+            ctx.beginPath();
+            ctx.moveTo(bx, by + ry * 0.96);
+            ctx.bezierCurveTo(bx - rx * 1.35, by + ry * 0.25, bx - rx * 1.28, by - ry * 0.75, bx, by - ry * 0.26);
+            ctx.bezierCurveTo(bx + rx * 1.28, by - ry * 0.75, bx + rx * 1.35, by + ry * 0.25, bx, by + ry * 0.96);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = "rgba(255, 244, 230, 0.32)";
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          } else if (bl.shape === "star") {
+            const spikes = 5;
+            const outerR = rx * 1.18;
+            const innerR = rx * 0.56;
+            const rotOff = Math.sin(t * 0.7 + bl.phase) * 0.16;
+            ctx.beginPath();
+            for (let k = 0; k < spikes * 2; k++) {
+              const rad = k % 2 === 0 ? outerR : innerR;
+              const ang = -Math.PI * 0.5 + rotOff + (k * Math.PI) / spikes;
+              const sx = bx + Math.cos(ang) * rad;
+              const sy = by + Math.sin(ang) * rad;
+              if (k === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = "rgba(255, 248, 224, 0.46)";
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.ellipse(bx, by, rx, ry, 0, 0, Math.PI * 2);
+            ctx.fill();
+            // Crisp specular window reflection
+            ctx.fillStyle = "rgba(255, 252, 246, 0.48)";
+            ctx.beginPath();
+            ctx.ellipse(bx - rx * 0.33, by - ry * 0.30, rx * 0.20, ry * 0.32, -0.35, 0, Math.PI * 2);
+            ctx.fill();
+          }
 
-          ctx.fillStyle = bl.hue === "gold" ? "rgba(218, 162, 92, 0.68)" : "rgba(182, 24, 62, 0.68)";
+          // Balloon knot
+          ctx.fillStyle = pal[4];
           ctx.beginPath();
-          ctx.moveTo(bx, by + ry - 1);
-          ctx.lineTo(bx - 2.6, by + ry + 3.5);
-          ctx.lineTo(bx + 2.6, by + ry + 3.5);
+          ctx.moveTo(bx, stringStartY - 1);
+          ctx.lineTo(bx - 2.8, stringStartY + 3.6);
+          ctx.lineTo(bx + 2.8, stringStartY + 3.6);
           ctx.closePath();
           ctx.fill();
           ctx.restore();
@@ -2446,21 +2937,21 @@
           }
           cCtx.restore();
 
-          // Luxury birthday touches in Mahima's final portrait scene:
-          // 1) Twinkling champagne fairy-light garland arches in the upper corners
-          drawBirthdayFairyGarland(cCtx, w, h, t, stageFade);
-          // 2) Subtle glossy translucent champagne-gold & velvet-rose floating balloons on far outer edges
+          // Full Festive Birthday Celebration Decor in Mahima's Final Portrait Scene:
+          // 1) Festive satin bunting pennant flags + twinkling champagne fairy-light garland arches
+          drawBirthdayBuntingAndLights(cCtx, w, h, t, stageFade, true);
+          // 2) Lush glossy 3D birthday balloons (oval, heart & star foil) floating up both sides
           drawLuxuryBalloons(cCtx, w, h, t, energy, dtFactor, isStatic, stageFade);
-          // 3) Slow tumbling champagne & rose-gold metallic confetti flakes
-          drawTumblingConfetti(cCtx, w, h, t, energy, dtFactor, isStatic, stageFade * 0.65);
-          // 4) Occasional delicate distant golden firework shimmer high in the corners
-          if (!isStatic && !state.reducedMotion && pSec > 1.2 && Math.random() < 0.008) {
-            const sideX = Math.random() < 0.5 ? w * (0.14 + Math.random() * 0.14) : w * (0.72 + Math.random() * 0.14);
-            spawnLuxuryFirework(sideX, h * (0.12 + Math.random() * 0.16), w < 600 ? 0.45 : 0.62);
+          // 3) Shimmering champagne, rose-pink & ivory metallic birthday confetti
+          drawTumblingConfetti(cCtx, w, h, t, energy, dtFactor, isStatic, stageFade * 0.82);
+          // 4) Celebratory distant golden & rose firework shimmers in the upper corners
+          if (!isStatic && !state.reducedMotion && pSec > 0.8 && Math.random() < 0.015) {
+            const sideX = Math.random() < 0.5 ? w * (0.12 + Math.random() * 0.16) : w * (0.72 + Math.random() * 0.16);
+            spawnLuxuryFirework(sideX, h * (0.12 + Math.random() * 0.18), w < 600 ? 0.48 : 0.68);
           }
           updateAndDrawFireworks(cCtx, dtFactor, isStatic);
 
-          // Lush swaying 3D velvet crimson roses flanking Mahima's portrait cleanly on both mobile & desktop
+          // 5) Lush swaying 3D velvet crimson roses framing Mahima's portrait cleanly
           for (let i = 0; i < cinema.cornerRoses.length; i++) {
             const cr = cinema.cornerRoses[i];
             const bP = clamp01((pSec - cr.delay) / 2.2);
@@ -2468,6 +2959,20 @@
               const sway = Math.sin(t * 1.15 * energy + cr.yawOff) * 0.07;
               drawViral3DRose(cCtx, cr.x, cr.y, cr.r, bP, t * 0.35 + cr.yawOff, 0.34, cr.roll + sway, "med");
             }
+          }
+
+          // 6) Glowing 2-Tier Birthday Cake with Flickering Candles (bottom-left) + Luxury Wrapped Gift Boxes & Cupcake (bottom-right)!
+          const decorPop = easeOutCubic(clamp01((pSec - 0.35) / 1.3));
+          if (decorPop > 0.02) {
+            const isMob = w < 600;
+            const cakeS = (isMob ? Math.min(w / 620, 0.62) : Math.min(w / 1180, 1.06)) * lerp(0.84, 1.0, decorPop);
+            const giftS = (isMob ? Math.min(w / 610, 0.64) : Math.min(w / 1160, 1.08)) * lerp(0.84, 1.0, decorPop);
+            const cakeX = isMob ? w * 0.13 : w * 0.13;
+            const cakeY = isMob ? h * 0.945 : h * 0.90;
+            const giftX = isMob ? w * 0.87 : w * 0.87;
+            const giftY = isMob ? h * 0.945 : h * 0.90;
+            drawBirthdayCake(cCtx, cakeX, cakeY + (1 - decorPop) * 14, cakeS, t, decorPop * stageFade, isMob ? 3 : 5);
+            drawBirthdayGiftsAndCupcake(cCtx, giftX, giftY + (1 - decorPop) * 14, giftS, t, decorPop * stageFade);
           }
         }
 
