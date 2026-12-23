@@ -1896,23 +1896,6 @@
           });
         }
 
-        // Cohesive Birthday Celebration Accents across Scene 1 (Rose Making) & Scene 2 (Embrace)!
-        const roseBirthdayA = clamp01(1 - clamp01((filmSec - 6.8) / 1.4)) * easeOutCubic(clamp01(filmSec / 2.2));
-        const hugBirthdayA = easeOutCubic(clamp01((filmSec - 20.4) / 2.4));
-        const filmBirthdayA = Math.max(roseBirthdayA * 0.58, hugBirthdayA * 0.86);
-        if (filmBirthdayA > 0.02) {
-          drawBirthdayBuntingAndLights(ctx, w, h, t, filmBirthdayA * worldAlpha, hugBirthdayA > 0.2 || roseBirthdayA > 0.35);
-          drawLuxuryBalloons(ctx, w, h, t, energy, dtFactor, isStatic, filmBirthdayA * 0.78 * worldAlpha);
-          drawTumblingConfetti(ctx, w, h, t, energy, dtFactor, isStatic, filmBirthdayA * 0.55 * worldAlpha);
-        }
-        if (hugBirthdayA > 0.35 && !isStatic && !state.reducedMotion && Math.random() < 0.015) {
-          const fx = Math.random() < 0.5 ? w * (0.14 + Math.random() * 0.16) : w * (0.70 + Math.random() * 0.16);
-          spawnLuxuryFirework(fx, h * (0.14 + Math.random() * 0.18), isMobile ? 0.55 : 0.78);
-        }
-        if (filmSec < TITLE_3D_START - 0.35) {
-          updateAndDrawFireworks(ctx, dtFactor, isStatic);
-        }
-
         ctx.restore();
 
         // Cross-dissolve the new 3D Happy Birthday Mahima scene smoothly on top as the embrace fades out!
