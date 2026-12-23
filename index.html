@@ -292,7 +292,37 @@
       text-align: center;
       width: 100%;
       max-width: min(92vw, 620px);
-      padding: 4px 12px 8px;
+      padding: 2px 12px 8px;
+    }
+
+    .birthday-emblem {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+      opacity: 0;
+      transform: translateY(6px) scale(0.9);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 0 12px rgba(255, 214, 140, 0.55));
+    }
+
+    .birthday-emblem.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .candle-flame {
+        transform-origin: 12px 6.5px;
+        animation: flame-flicker 1.9s ease-in-out infinite alternate;
+      }
+      body.motion-paused .candle-flame { animation-play-state: paused; }
+    }
+
+    @keyframes flame-flicker {
+      0%   { transform: scale(1, 1) rotate(-2deg); opacity: 0.92; }
+      50%  { transform: scale(1.08, 1.14) rotate(2deg); opacity: 1; }
+      100% { transform: scale(0.96, 1.04) rotate(-1deg); opacity: 0.88; }
     }
 
     .birthday-eyebrow {
@@ -387,6 +417,14 @@
     </div>
 
     <div class="message-block" aria-live="polite">
+      <div class="birthday-emblem" id="birthday-emblem" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path class="candle-flame" d="M12 2.2C10.5 4.4 10.2 5.9 10.8 7.1C11.1 7.7 12.9 7.7 13.2 7.1C13.8 5.9 13.5 4.4 12 2.2Z" fill="#ffe7a8" />
+          <rect x="10.9" y="8.4" width="2.2" height="4.4" rx="1" fill="#ffc6d6" />
+          <path d="M5.5 14.2C5.5 13.1 6.4 12.6 7.5 12.6H16.5C17.6 12.6 18.5 13.1 18.5 14.2V19.6C18.5 20.4 17.9 21 17 21H7C6.1 21 5.5 20.4 5.5 19.6V14.2Z" stroke="#ffe09e" stroke-width="1.35" fill="rgba(220,28,68,0.22)" />
+          <path d="M5.5 15.6C7.1 16.9 8.7 16.9 10.1 15.6C11.3 16.9 12.7 16.9 13.9 15.6C15.3 16.9 16.9 16.9 18.5 15.6" stroke="#ffd8b4" stroke-width="1.25" />
+        </svg>
+      </div>
       <p class="birthday-eyebrow" id="birthday-eyebrow">✦ Wishing You The Happiest Birthday ✦</p>
       <h1 class="romantic-title" id="romantic-title"></h1>
       <div class="romantic-divider" id="romantic-divider" aria-hidden="true">
@@ -423,7 +461,8 @@
       // 7.4s - 28.5s : Chapter 2 highlight (Seamless takeoff right from center -> dramatic wind flight -> descent -> catch -> kneel -> receive -> hug)
       // 28.5s+       : Chapter 3 (Mahima's Portrait Finale)
       const ROSE_BLOOM_END = 7.4;
-      const FILM_TOTAL_SEC = 28.5;
+      const TITLE_3D_START = 28.2;
+      const FILM_TOTAL_SEC = 35.8;
       const ASCII_RAMP = " .:-=+*#%@";
 
       /* =====================================================================
@@ -445,6 +484,7 @@
       const storySubEl = document.getElementById("story-sub");
       const filmBottomLineEl = document.getElementById("film-bottom-line");
 
+      const birthdayEmblemEl = document.getElementById("birthday-emblem");
       const eyebrowEl = document.getElementById("birthday-eyebrow");
       const titleEl = document.getElementById("romantic-title");
       const dividerEl = document.getElementById("romantic-divider");
@@ -831,6 +871,10 @@
         grassBlades: [],
         fallenPetals: [],
         fireflies: [],
+        confetti: [],
+        balloons: [],
+        fireworks: [],
+        fwIdx: 0,
         cornerRoses: [],
         catchTriggered: false,
         receiveTriggered: false,
@@ -930,6 +974,41 @@
           phase: Math.random() * Math.PI * 2,
           risePhase: Math.random() * Math.PI * 2
         }));
+
+        // Luxury champagne-gold & rose-gold metallic confetti flakes for 3D birthday scene & portrait finale
+        const confColors = ["#ffe4a4", "#ffc2d4", "#f2b872", "#fff2d8", "#e83b62"];
+        cinema.confetti = Array.from({ length: isMobile ? 26 : 42 }, () => ({
+          x: Math.random() * cinema.w,
+          y: Math.random() * cinema.h,
+          w: 3.4 + Math.random() * 4.2,
+          h: 2.0 + Math.random() * 2.6,
+          vy: 0.48 + Math.random() * 0.85,
+          vx: (Math.random() - 0.5) * 0.65,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.09,
+          spin: Math.random() * Math.PI * 2,
+          vSpin: 0.05 + Math.random() * 0.08,
+          color: confColors[(Math.random() * confColors.length) | 0],
+          alpha: 0.45 + Math.random() * 0.45
+        }));
+
+        // Subtle, glossy translucent luxury balloons floating gently along far outer flanks of Birthday Portrait
+        const bSpecs = isMobile
+          ? [
+              { xFrac: 0.09, yStart: 0.86, r: 15, hue: "gold", phase: 0.3, speed: 12 },
+              { xFrac: 0.91, yStart: 0.78, r: 16, hue: "rose", phase: 1.7, speed: 11 },
+              { xFrac: 0.13, yStart: 0.36, r: 12, hue: "rose", phase: 3.1, speed: 9  },
+              { xFrac: 0.88, yStart: 0.32, r: 13, hue: "gold", phase: 4.5, speed: 10 }
+            ]
+          : [
+              { xFrac: 0.08, yStart: 0.82, r: 22, hue: "gold", phase: 0.2, speed: 15 },
+              { xFrac: 0.17, yStart: 0.28, r: 17, hue: "rose", phase: 1.8, speed: 12 },
+              { xFrac: 0.92, yStart: 0.76, r: 22, hue: "rose", phase: 2.9, speed: 14 },
+              { xFrac: 0.83, yStart: 0.26, r: 18, hue: "gold", phase: 4.2, speed: 12 }
+            ];
+        cinema.balloons = bSpecs.map((b) => ({ ...b, yOff: 0 }));
+        cinema.fireworks = [];
+        cinema.fwIdx = 0;
 
         const w = cinema.w, h = cinema.h;
         if (isMobile) {
@@ -1100,12 +1179,13 @@
 
         // Continuous Story Beat Captions (smooth updates, ZERO scene cut!)
         const beat =
-          filmSec < 7.4  ? 0 : // Making the Rose
-          filmSec < 12.0 ? 1 : // Carried by the Night Wind
-          filmSec < 15.7 ? 2 : // Descending into his waiting hand
-          filmSec < 19.8 ? 3 : // On bended knee
-          filmSec < 22.8 ? 4 : // She receives the rose
-                           5;  // Warm embrace / hug
+          filmSec < 7.4            ? 0 : // Making the Rose
+          filmSec < 12.0           ? 1 : // Carried by the Night Wind
+          filmSec < 15.7           ? 2 : // Descending into his waiting hand
+          filmSec < 19.8           ? 3 : // On bended knee
+          filmSec < 22.8           ? 4 : // She receives the rose
+          filmSec < TITLE_3D_START ? 5 : // Warm embrace / hug
+                                     6;  // 3D Happy Birthday Mahima Motion-Graphics Scene!
 
         if (beat !== cinema.lastStoryBeat) {
           cinema.lastStoryBeat = beat;
@@ -1116,6 +1196,13 @@
             storySubEl.textContent = "";
             filmBottomLineEl.textContent = "i coded this for you, Mahima…";
             filmBottomLineEl.style.opacity = "1";
+          } else if (beat === 6) {
+            // Clear 2D HTML captions so the full-screen 3D extruded metallic title shines unobstructed!
+            storyKickerEl.textContent = "";
+            storyTitleEl.textContent = "";
+            storyTitleEl.classList.remove("is-script");
+            storySubEl.textContent = "";
+            filmBottomLineEl.style.opacity = "0";
           } else {
             storyTitleEl.classList.remove("is-script");
             filmBottomLineEl.style.opacity = "0";
@@ -1132,6 +1219,15 @@
             storyTitleEl.textContent = ti;
             storySubEl.textContent = su;
           }
+        }
+
+        // Smooth crossfade out of the moonlit lakeside embrace into the 3D Happy Birthday Mahima scene!
+        const embraceExitP = easeInOutCubic(clamp01((filmSec - (TITLE_3D_START - 0.9)) / 1.25));
+        const worldAlpha = 1 - embraceExitP;
+
+        if (worldAlpha <= 0.004) {
+          draw3DBirthdayTitleScene(ctx, filmSec - TITLE_3D_START, t, energy, dtFactor, isStatic);
+          return;
         }
 
         // =====================================================================
@@ -1156,6 +1252,7 @@
         const scrollTime = flightTime < 5.0 ? flightTime : 5.0 + (flightTime - 5.0) * (1 - 0.5 * clamp01((flightTime - 5.0) / 3.4));
 
         ctx.save();
+        ctx.globalAlpha = worldAlpha;
 
         // 1. CONTINUOUS STARRY SKY, FULL MOON & VOLUMETRIC MOONBEAMS (Fades in seamlessly behind the rose!)
         if (skyFadeP > 0.005) {
@@ -1765,6 +1862,478 @@
         }
 
         ctx.restore();
+
+        // Cross-dissolve the new 3D Happy Birthday Mahima scene smoothly on top as the embrace fades out!
+        if (filmSec >= TITLE_3D_START - 0.35) {
+          draw3DBirthdayTitleScene(ctx, filmSec - TITLE_3D_START, t, energy, dtFactor, isStatic);
+        }
+      }
+
+      /* =====================================================================
+       * NEW SCENE: TRUE 3D EXTRUDED METALLIC "HAPPY BIRTHDAY MAHIMA" ANIMATION
+       * 24-layer perspective-extruded rose-gold & champagne 3D typography,
+       * smooth 3D yaw/pitch orbit, sweeping specular light reflection,
+       * slow-motion luxury champagne fireworks, and fluttering gold confetti!
+       * ===================================================================== */
+      function spawnLuxuryFirework(x, y, scale = 1) {
+        const palette = ["#ffe6a6", "#ffd1dc", "#ff9ebb", "#fff5de", "#f4b974"];
+        const count = 34;
+        const particles = [];
+        for (let i = 0; i < count; i++) {
+          const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.14;
+          const ring = i % 2 === 0 ? 1.0 : 0.62;
+          const spd = (1.6 + Math.random() * 2.4) * ring * scale;
+          particles.push({
+            x, y, px: x, py: y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            size: (1.2 + Math.random() * 1.4) * scale,
+            color: palette[i % palette.length],
+            life: 1,
+            decay: 0.011 + Math.random() * 0.008
+          });
+        }
+        cinema.fireworks.push({ x, y, particles, flash: 1 });
+      }
+
+      function updateAndDrawFireworks(ctx, dtFactor, isStatic) {
+        for (let fi = cinema.fireworks.length - 1; fi >= 0; fi--) {
+          const fw = cinema.fireworks[fi];
+          if (fw.flash > 0.02) {
+            const fg = ctx.createRadialGradient(fw.x, fw.y, 0, fw.x, fw.y, 44 * fw.flash);
+            fg.addColorStop(0, `rgba(255, 244, 212, ${(0.45 * fw.flash).toFixed(3)})`);
+            fg.addColorStop(1, "rgba(255, 244, 212, 0)");
+            ctx.fillStyle = fg;
+            ctx.beginPath();
+            ctx.arc(fw.x, fw.y, 44 * fw.flash, 0, Math.PI * 2);
+            ctx.fill();
+            if (!isStatic) fw.flash *= Math.pow(0.86, dtFactor);
+          }
+
+          let alive = 0;
+          for (let i = 0; i < fw.particles.length; i++) {
+            const p = fw.particles[i];
+            if (p.life <= 0) continue;
+            alive++;
+            if (!isStatic) {
+              p.px = p.x; p.py = p.y;
+              p.vx *= Math.pow(0.968, dtFactor);
+              p.vy = p.vy * Math.pow(0.968, dtFactor) + 0.022 * dtFactor;
+              p.x += p.vx * dtFactor;
+              p.y += p.vy * dtFactor;
+              p.life -= p.decay * dtFactor;
+            }
+            const a = Math.max(0, p.life);
+            ctx.save();
+            ctx.globalAlpha = a * 0.85;
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = p.size;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(p.px, p.py);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+            ctx.fillStyle = "#fff8e8";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+          if (alive === 0) cinema.fireworks.splice(fi, 1);
+        }
+      }
+
+      function drawTumblingConfetti(ctx, w, h, t, energy, dtFactor, isStatic, alphaMul = 1) {
+        if (alphaMul <= 0.01) return;
+        ctx.save();
+        for (let i = 0; i < cinema.confetti.length; i++) {
+          const cf = cinema.confetti[i];
+          if (!isStatic) {
+            cf.y += cf.vy * energy * dtFactor;
+            cf.x += (cf.vx + Math.sin(t * 1.4 + i) * 0.35) * energy * dtFactor;
+            cf.rot += cf.vRot * dtFactor;
+            cf.spin += cf.vSpin * dtFactor;
+            if (cf.y > h + 18) { cf.y = -14; cf.x = Math.random() * w; }
+            if (cf.x < -20) cf.x = w + 18;
+            if (cf.x > w + 20) cf.x = -18;
+          }
+          ctx.save();
+          ctx.translate(cf.x, cf.y);
+          ctx.rotate(cf.rot);
+          ctx.scale(1, Math.max(0.22, Math.abs(Math.cos(cf.spin))));
+          ctx.globalAlpha = cf.alpha * alphaMul;
+          ctx.fillStyle = cf.color;
+          ctx.fillRect(-cf.w * 0.5, -cf.h * 0.5, cf.w, cf.h);
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      /** Draws true multi-layer 3D extruded metallic typography with perspective depth & live specular sheen! */
+      function drawExtruded3DText(ctx, text, cx, cy, fontSize, fontSpec, depthLayers, yaw, pitch, scale3D, sheenPhase, palette, alpha) {
+        if (alpha <= 0.01 || scale3D <= 0.05) return;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.globalAlpha = alpha;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = fontSpec;
+
+        const cosY = Math.cos(yaw);
+        const sinY = Math.sin(yaw);
+        const cosP = Math.cos(pitch);
+        const sinP = Math.sin(pitch);
+
+        const extStepX = -sinY * (fontSize * 0.0145);
+        const extStepY = (0.42 + sinP * 0.55) * (fontSize * 0.0135);
+
+        // 1. Soft 3D depth cast shadow behind the sculpted text block
+        ctx.save();
+        ctx.transform(scale3D * (0.86 + 0.14 * cosY), sinY * 0.08 * scale3D, -sinY * 0.06 * scale3D, scale3D * (0.9 + 0.1 * cosP), extStepX * depthLayers * 1.45, extStepY * depthLayers * 1.65);
+        ctx.fillStyle = "rgba(10, 2, 10, 0.52)";
+        ctx.shadowColor = "rgba(220, 28, 68, 0.45)";
+        ctx.shadowBlur = fontSize * 0.42;
+        ctx.fillText(text, 0, 0);
+        ctx.restore();
+
+        // 2. Stacked 3D metallic bevel extrusion layers (back -> front)
+        for (let k = depthLayers; k >= 1; k--) {
+          const frac = k / depthLayers;
+          const perspScale = scale3D * (1 - frac * 0.068);
+          const ox = extStepX * k;
+          const oy = extStepY * k;
+
+          const r = Math.round(lerp(palette.sideFront[0], palette.sideBack[0], frac));
+          const g = Math.round(lerp(palette.sideFront[1], palette.sideBack[1], frac));
+          const b = Math.round(lerp(palette.sideFront[2], palette.sideBack[2], frac));
+
+          ctx.save();
+          ctx.transform(
+            perspScale * (0.86 + 0.14 * cosY),
+            sinY * 0.08 * perspScale,
+            -sinY * 0.055 * perspScale,
+            perspScale * (0.9 + 0.1 * cosP),
+            ox,
+            oy
+          );
+          ctx.fillStyle = `rgb(${r},${g},${b})`;
+          ctx.fillText(text, 0, 0);
+          ctx.restore();
+        }
+
+        // 3. Sculpted front metallic face with sweeping liquid-gold specular sheen!
+        ctx.save();
+        ctx.transform(
+          scale3D * (0.86 + 0.14 * cosY),
+          sinY * 0.08 * scale3D,
+          -sinY * 0.055 * scale3D,
+          scale3D * (0.9 + 0.1 * cosP),
+          0,
+          0
+        );
+
+        const textW = Math.max(fontSize * 3, ctx.measureText(text).width);
+        const faceGrad = ctx.createLinearGradient(-textW * 0.5, -fontSize * 0.55, textW * 0.5, fontSize * 0.55);
+        faceGrad.addColorStop(0.00, palette.faceTop);
+        faceGrad.addColorStop(0.45, palette.faceMid);
+        faceGrad.addColorStop(1.00, palette.faceBot);
+        ctx.fillStyle = faceGrad;
+        ctx.fillText(text, 0, 0);
+
+        const sheenX = lerp(-textW * 0.72, textW * 0.72, sheenPhase);
+        const sheenGrad = ctx.createLinearGradient(sheenX - fontSize * 0.9, -fontSize * 0.5, sheenX + fontSize * 0.9, fontSize * 0.5);
+        sheenGrad.addColorStop(0, "rgba(255, 252, 240, 0)");
+        sheenGrad.addColorStop(0.5, "rgba(255, 252, 244, 0.72)");
+        sheenGrad.addColorStop(1, "rgba(255, 252, 240, 0)");
+        ctx.fillStyle = sheenGrad;
+        ctx.fillText(text, 0, 0);
+
+        ctx.lineWidth = Math.max(0.7, fontSize * 0.016);
+        ctx.strokeStyle = "rgba(255, 246, 224, 0.55)";
+        ctx.strokeText(text, 0, 0);
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function draw3DBirthdayTitleScene(ctx, sceneSec, t, energy, dtFactor, isStatic) {
+        const w = cinema.w, h = cinema.h;
+        const isMobile = w < 600;
+        const dur = FILM_TOTAL_SEC - TITLE_3D_START;
+        const localSec = Math.max(0, sceneSec);
+        const enterP = easeOutCubic(clamp01(localSec / 1.45));
+        const exitP = easeInOutCubic(clamp01((localSec - (dur - 1.15)) / 1.15));
+        const sceneAlpha = clamp01(enterP * (1 - exitP));
+        if (sceneAlpha <= 0.005) return;
+
+        const fwSchedule = [
+          { at: 0.35, x: w * 0.22, y: h * 0.28, s: isMobile ? 0.75 : 1.0 },
+          { at: 1.05, x: w * 0.78, y: h * 0.24, s: isMobile ? 0.78 : 1.05 },
+          { at: 2.35, x: w * 0.50, y: h * 0.19, s: isMobile ? 0.85 : 1.15 },
+          { at: 4.10, x: w * 0.26, y: h * 0.74, s: isMobile ? 0.72 : 0.95 },
+          { at: 4.75, x: w * 0.76, y: h * 0.72, s: isMobile ? 0.74 : 0.98 }
+        ];
+        if (!isStatic && !state.reducedMotion) {
+          while (cinema.fwIdx < fwSchedule.length && localSec >= fwSchedule[cinema.fwIdx].at) {
+            const f = fwSchedule[cinema.fwIdx++];
+            spawnLuxuryFirework(f.x, f.y, f.s);
+          }
+        }
+
+        ctx.save();
+        ctx.globalAlpha = sceneAlpha;
+
+        const cx = w * 0.5, cy = h * 0.49;
+        const spotR = Math.max(w, h) * 0.58;
+        const spot = ctx.createRadialGradient(cx, cy, 12, cx, cy, spotR);
+        spot.addColorStop(0, "rgba(255, 198, 152, 0.24)");
+        spot.addColorStop(0.32, "rgba(196, 22, 62, 0.20)");
+        spot.addColorStop(0.72, "rgba(42, 8, 28, 0.12)");
+        spot.addColorStop(1, "rgba(16, 5, 14, 0)");
+        ctx.fillStyle = spot;
+        ctx.fillRect(0, 0, w, h);
+
+        for (let i = 0; i < cinema.stars.length; i++) {
+          const st = cinema.stars[i];
+          const tw = 0.3 + 0.7 * Math.sin(t * 2.4 + st.phase);
+          ctx.fillStyle = `rgba(255, 242, 224, ${(tw * 0.62).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y * 1.35, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        updateAndDrawFireworks(ctx, dtFactor, isStatic);
+        drawTumblingConfetti(ctx, w, h, t, energy, dtFactor, isStatic, sceneAlpha * 0.85);
+
+        const flyScale = lerp(0.38, 1.0, easeOutCubic(clamp01(localSec / 1.55))) * lerp(1.0, 1.18, exitP);
+        const yaw3D = lerp(-0.55, 0, easeOutCubic(clamp01(localSec / 1.65))) + (isStatic ? 0.14 : Math.sin(localSec * 1.15 * energy) * 0.24);
+        const pitch3D = lerp(0.35, 0, easeOutCubic(clamp01(localSec / 1.55))) + (isStatic ? 0.08 : Math.cos(localSec * 0.9 * energy) * 0.14);
+        const floatY = isStatic ? 0 : Math.sin(localSec * 1.7 * energy) * 6;
+
+        const happySize = isMobile ? Math.min(w * 0.102, 40) : Math.min(w * 0.056, 66);
+        const mahimaSize = isMobile ? Math.min(w * 0.172, 70) : Math.min(w * 0.102, 126);
+
+        const kickerA = easeOutCubic(clamp01((localSec - 0.55) / 0.8)) * sceneAlpha;
+        if (kickerA > 0.02) {
+          ctx.save();
+          ctx.globalAlpha = kickerA;
+          ctx.font = `600 ${Math.max(10, Math.round(happySize * 0.24))}px "Plus Jakarta Sans", sans-serif`;
+          ctx.fillStyle = "#ffe09e";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("✦   WISHING YOU THE HAPPIEST   ✦", cx, cy - mahimaSize * 1.24 + floatY * 0.6);
+          ctx.restore();
+        }
+
+        // 3D LINE 1: "HAPPY BIRTHDAY"
+        const line1Enter = easeOutCubic(clamp01((localSec - 0.12) / 1.2));
+        const sheen1 = ((localSec * 0.42) % 1.4) - 0.2;
+        drawExtruded3DText(
+          ctx,
+          "HAPPY BIRTHDAY",
+          cx,
+          cy - mahimaSize * 0.54 + floatY * 0.85,
+          happySize,
+          `600 ${happySize.toFixed(1)}px "Cormorant Garamond", Georgia, serif`,
+          isMobile ? 14 : 18,
+          yaw3D * 0.9,
+          pitch3D,
+          flyScale * lerp(0.75, 1.0, line1Enter),
+          clamp01(sheen1),
+          {
+            sideFront: [232, 170, 146],
+            sideBack:  [96, 16, 44],
+            faceTop:   "#fff8ee",
+            faceMid:   "#ffd4df",
+            faceBot:   "#ffdf9e"
+          },
+          line1Enter * sceneAlpha
+        );
+
+        // 3D LINE 2: "MAHIMA" — Per-Letter Living 3D Sculpted Gold Extrusion!
+        const line2Enter = easeOutCubic(clamp01((localSec - 0.52) / 1.25));
+        if (line2Enter > 0.02) {
+          const letters = ["M", "A", "H", "I", "M", "A"];
+          const letterFont = `600 ${mahimaSize.toFixed(1)}px "Cormorant Garamond", Georgia, serif`;
+          ctx.font = letterFont;
+          const tracking = mahimaSize * 0.12;
+          const widths = letters.map((ch) => ctx.measureText(ch).width);
+          const totalW = widths.reduce((a, b) => a + b, 0) + tracking * (letters.length - 1);
+          let cursorX = cx - totalW * 0.5;
+
+          for (let li = 0; li < letters.length; li++) {
+            const ch = letters[li];
+            const lw = widths[li];
+            const lx = cursorX + lw * 0.5;
+            cursorX += lw + tracking;
+
+            const lPop = easeOutCubic(clamp01((localSec - 0.52 - li * 0.09) / 0.95));
+            if (lPop <= 0.01) continue;
+            const lWaveY = isStatic ? 0 : Math.sin(localSec * 2.4 * energy - li * 0.65) * (mahimaSize * 0.06);
+            const lYaw = yaw3D + (isStatic ? 0 : Math.sin(localSec * 1.9 - li * 0.55) * 0.16);
+            const lSheen = clamp01(((localSec * 0.48 - li * 0.09) % 1.35));
+
+            drawExtruded3DText(
+              ctx,
+              ch,
+              lx,
+              cy + mahimaSize * 0.34 + floatY + lWaveY + (1 - lPop) * 34,
+              mahimaSize,
+              letterFont,
+              isMobile ? 18 : 24,
+              lYaw,
+              pitch3D + (1 - lPop) * 0.25,
+              flyScale * lerp(0.55, 1.0, lPop),
+              lSheen,
+              {
+                sideFront: [242, 184, 118],
+                sideBack:  [112, 14, 38],
+                faceTop:   "#fffaf0",
+                faceMid:   "#ffe3a0",
+                faceBot:   "#ffb8ce"
+              },
+              lPop * sceneAlpha
+            );
+          }
+
+          if (!isStatic && line2Enter > 0.6) {
+            const glintPts = [
+              [cx - totalW * 0.44, cy + mahimaSize * 0.04],
+              [cx + totalW * 0.46, cy + mahimaSize * 0.08],
+              [cx - totalW * 0.08, cy - mahimaSize * 0.72],
+              [cx + totalW * 0.22, cy + mahimaSize * 0.66]
+            ];
+            glintPts.forEach(([gx, gy], idx) => {
+              const tw = Math.pow(0.5 + 0.5 * Math.sin(t * 3.8 + idx * 1.7), 3);
+              drawFourPointStar(ctx, gx, gy + floatY, (5 + (idx % 2) * 3.5) * tw, "#fff6da", tw * 0.95 * sceneAlpha);
+            });
+          }
+        }
+
+        const subA = easeOutCubic(clamp01((localSec - 1.55) / 0.9)) * sceneAlpha;
+        if (subA > 0.02) {
+          ctx.save();
+          ctx.globalAlpha = subA;
+          ctx.font = `italic 500 ${Math.max(14, Math.round(happySize * 0.36))}px "Cormorant Garamond", Georgia, serif`;
+          ctx.fillStyle = "#ffcaa6";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("♥   Make a wish under the stars   ♥", cx, cy + mahimaSize * 1.18 + floatY * 0.6);
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      /** Draws delicate twinkling champagne fairy-light garland arches along the upper corners of the Birthday Finale */
+      function drawBirthdayFairyGarland(ctx, w, h, t, alpha) {
+        if (alpha <= 0.01) return;
+        const isMobile = w < 600;
+        const swags = isMobile
+          ? [
+              { x0: -10, y0: h * 0.03, cx: w * 0.16, cy: h * 0.11, x1: w * 0.38, y1: -6, bulbs: 7 },
+              { x0: w * 0.62, y0: -6, cx: w * 0.84, cy: h * 0.11, x1: w + 10, y1: h * 0.03, bulbs: 7 }
+            ]
+          : [
+              { x0: -10, y0: h * 0.06, cx: w * 0.14, cy: h * 0.16, x1: w * 0.32, y1: -6, bulbs: 9 },
+              { x0: w * 0.68, y0: -6, cx: w * 0.86, cy: h * 0.16, x1: w + 10, y1: h * 0.06, bulbs: 9 }
+            ];
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        swags.forEach((s, si) => {
+          ctx.strokeStyle = "rgba(255, 224, 172, 0.28)";
+          ctx.lineWidth = 1.0;
+          ctx.beginPath();
+          ctx.moveTo(s.x0, s.y0);
+          ctx.quadraticCurveTo(s.cx, s.cy, s.x1, s.y1);
+          ctx.stroke();
+
+          for (let i = 1; i < s.bulbs; i++) {
+            const u = i / s.bulbs;
+            const inv = 1 - u;
+            const bx = inv * inv * s.x0 + 2 * inv * u * s.cx + u * u * s.x1;
+            const by = inv * inv * s.y0 + 2 * inv * u * s.cy + u * u * s.y1;
+            const tw = 0.58 + 0.42 * Math.sin(t * 2.4 + i * 1.15 + si * 2.3);
+            const bulbR = Math.max(2, 13 * tw);
+            const warm = i % 2 === 0;
+            const gr = ctx.createRadialGradient(bx, by, 0, bx, by, bulbR);
+            gr.addColorStop(0, warm ? `rgba(255, 246, 206, ${(0.9 * tw).toFixed(3)})` : `rgba(255, 204, 220, ${(0.82 * tw).toFixed(3)})`);
+            gr.addColorStop(0.4, warm ? `rgba(255, 210, 132, ${(0.32 * tw).toFixed(3)})` : `rgba(235, 112, 152, ${(0.26 * tw).toFixed(3)})`);
+            gr.addColorStop(1, "rgba(255, 210, 132, 0)");
+            ctx.fillStyle = gr;
+            ctx.beginPath();
+            ctx.arc(bx, by, bulbR, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#fff9ec";
+            ctx.beginPath();
+            ctx.arc(bx, by, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+        ctx.restore();
+      }
+
+      /** Draws understated, glossy translucent champagne-gold & velvet-rose luxury balloons along outer flanks */
+      function drawLuxuryBalloons(ctx, w, h, t, energy, dtFactor, isStatic, alpha) {
+        if (alpha <= 0.01) return;
+        ctx.save();
+        for (let i = 0; i < cinema.balloons.length; i++) {
+          const bl = cinema.balloons[i];
+          if (!isStatic) bl.yOff += bl.speed * 0.014 * energy * dtFactor;
+          const span = h + 160;
+          const rawY = bl.yStart * h - bl.yOff;
+          const by = ((rawY + 80) % span + span) % span - 80;
+          const bx = bl.xFrac * w + Math.sin(t * 0.85 * energy + bl.phase) * 9;
+          const rx = bl.r;
+          const ry = bl.r * 1.18;
+
+          ctx.save();
+          ctx.globalAlpha = alpha * 0.34;
+          ctx.strokeStyle = "#ffe0a4";
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.moveTo(bx, by + ry);
+          ctx.bezierCurveTo(
+            bx + Math.sin(t * 1.2 + bl.phase) * 8, by + ry + 22,
+            bx - Math.cos(t * 1.1 + bl.phase) * 8, by + ry + 44,
+            bx + Math.sin(t * 0.9 + bl.phase) * 6, by + ry + 66
+          );
+          ctx.stroke();
+
+          ctx.globalAlpha = alpha * 0.56;
+          const grad = ctx.createRadialGradient(bx - rx * 0.32, by - ry * 0.32, rx * 0.08, bx, by, ry * 1.12);
+          if (bl.hue === "gold") {
+            grad.addColorStop(0, "rgba(255, 248, 224, 0.92)");
+            grad.addColorStop(0.35, "rgba(242, 194, 122, 0.72)");
+            grad.addColorStop(0.8, "rgba(164, 102, 54, 0.42)");
+            grad.addColorStop(1, "rgba(92, 46, 36, 0.16)");
+          } else {
+            grad.addColorStop(0, "rgba(255, 220, 232, 0.92)");
+            grad.addColorStop(0.35, "rgba(218, 42, 84, 0.72)");
+            grad.addColorStop(0.8, "rgba(122, 12, 42, 0.44)");
+            grad.addColorStop(1, "rgba(62, 6, 26, 0.18)");
+          }
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.ellipse(bx, by, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "rgba(255, 252, 244, 0.42)";
+          ctx.beginPath();
+          ctx.ellipse(bx - rx * 0.34, by - ry * 0.32, rx * 0.18, ry * 0.30, -0.35, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = bl.hue === "gold" ? "rgba(218, 162, 92, 0.68)" : "rgba(182, 24, 62, 0.68)";
+          ctx.beginPath();
+          ctx.moveTo(bx, by + ry - 1);
+          ctx.lineTo(bx - 2.6, by + ry + 3.5);
+          ctx.lineTo(bx + 2.6, by + ry + 3.5);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
       }
 
       /* =====================================================================
@@ -1876,6 +2445,20 @@
             cCtx.fill();
           }
           cCtx.restore();
+
+          // Luxury birthday touches in Mahima's final portrait scene:
+          // 1) Twinkling champagne fairy-light garland arches in the upper corners
+          drawBirthdayFairyGarland(cCtx, w, h, t, stageFade);
+          // 2) Subtle glossy translucent champagne-gold & velvet-rose floating balloons on far outer edges
+          drawLuxuryBalloons(cCtx, w, h, t, energy, dtFactor, isStatic, stageFade);
+          // 3) Slow tumbling champagne & rose-gold metallic confetti flakes
+          drawTumblingConfetti(cCtx, w, h, t, energy, dtFactor, isStatic, stageFade * 0.65);
+          // 4) Occasional delicate distant golden firework shimmer high in the corners
+          if (!isStatic && !state.reducedMotion && pSec > 1.2 && Math.random() < 0.008) {
+            const sideX = Math.random() < 0.5 ? w * (0.14 + Math.random() * 0.14) : w * (0.72 + Math.random() * 0.14);
+            spawnLuxuryFirework(sideX, h * (0.12 + Math.random() * 0.16), w < 600 ? 0.45 : 0.62);
+          }
+          updateAndDrawFireworks(cCtx, dtFactor, isStatic);
 
           // Lush swaying 3D velvet crimson roses flanking Mahima's portrait cleanly on both mobile & desktop
           for (let i = 0; i < cinema.cornerRoses.length; i++) {
@@ -2334,12 +2917,14 @@
         const titleText = state.title.trim();
         const noteText = state.message.trim();
 
+        birthdayEmblemEl.classList.remove("is-visible");
         eyebrowEl.classList.remove("is-visible");
         titleEl.textContent = "";
         noteEl.textContent = "";
         dividerEl.classList.remove("is-visible");
 
         if (state.reducedMotion) {
+          birthdayEmblemEl.classList.add("is-visible");
           eyebrowEl.classList.add("is-visible");
           titleEl.textContent = titleText;
           noteEl.textContent = noteText;
@@ -2368,6 +2953,7 @@
 
         setTimeout(() => {
           if (session !== typeSession) return;
+          birthdayEmblemEl.classList.add("is-visible");
           eyebrowEl.classList.add("is-visible");
           setTimeout(() => {
             if (session !== typeSession) return;
@@ -2386,12 +2972,13 @@
       }
 
       function jumpToChapter(chapterIdx) {
-        if (chapterIdx === 2) {
+        if (chapterIdx === 3) {
           state.phaseMode = "portrait";
           state.portraitStart = performance.now();
           document.body.classList.remove("cinema-scope");
           filmLayer.classList.remove("is-active");
           portraitLayer.classList.add("is-active");
+          cinema.fireworks = [];
           computePortraitLayout();
           runPortraitTypewriter();
           setTimeout(() => {
@@ -2399,10 +2986,12 @@
           }, 950);
         } else {
           state.phaseMode = "film";
-          state.filmSec = chapterIdx === 0 ? 0 : ROSE_BLOOM_END;
+          state.filmSec = chapterIdx === 0 ? 0 : chapterIdx === 1 ? ROSE_BLOOM_END : TITLE_3D_START;
           cinema.catchTriggered = false;
           cinema.receiveTriggered = false;
           cinema.hugTriggered = false;
+          cinema.fireworks = [];
+          cinema.fwIdx = 0;
           cinema.lastStoryBeat = -1;
           portraitLayer.classList.remove("is-active");
           filmLayer.classList.add("is-active");
@@ -2418,7 +3007,7 @@
         if (state.started && state.autoAdvance && !isStatic && state.phaseMode === "film") {
           state.filmSec += dtMs * 0.001;
           if (state.filmSec >= FILM_TOTAL_SEC) {
-            jumpToChapter(2);
+            jumpToChapter(3);
           }
         }
 
@@ -2637,7 +3226,7 @@
         if (e.code === "Space") {
           e.preventDefault();
           launchCelebrationShower();
-        } else if (e.key >= "1" && e.key <= "3") {
+        } else if (e.key >= "1" && e.key <= "4") {
           jumpToChapter(Number(e.key) - 1);
         }
       });
