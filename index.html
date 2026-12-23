@@ -407,7 +407,7 @@
       <h2 class="story-title is-script" id="story-title">A Rose Comes Alive</h2>
       <p class="story-sub" id="story-sub"></p>
     </div>
-    <p class="film-bottom-line" id="film-bottom-line">i coded this for you, Mahima…</p>
+    <p class="film-bottom-line" id="film-bottom-line" style="opacity:0"></p>
   </section>
 
   <!-- PORTRAIT FINALE: Mahima -->
@@ -1229,8 +1229,8 @@
             storyTitleEl.textContent = "A Rose Comes Alive";
             storyTitleEl.classList.add("is-script");
             storySubEl.textContent = "";
-            filmBottomLineEl.textContent = "i coded this for you, Mahima…";
-            filmBottomLineEl.style.opacity = "1";
+            filmBottomLineEl.textContent = "";
+            filmBottomLineEl.style.opacity = "0";
           } else if (beat === 6) {
             // Clear 2D HTML captions so the full-screen 3D extruded metallic title shines unobstructed!
             storyKickerEl.textContent = "";
